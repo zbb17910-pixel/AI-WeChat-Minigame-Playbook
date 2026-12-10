@@ -1,0 +1,4 @@
+interface:
+  display_name: "技能进化与战斗反馈"
+  short_description: "让组合技能共享命中事件，并验证主角动作、首领预警与特效范围"
+  default_prompt: "使用 $wx-combat-fx 用一次命中驱动组合技能，检查二段伤害位置和主角可读性。"

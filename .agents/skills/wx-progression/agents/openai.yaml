@@ -1,0 +1,4 @@
+interface:
+  display_name: "升级与掉落平衡"
+  short_description: "排查生存小游戏升级过快、道具混入升级、宝箱和商店奖励重复的问题"
+  default_prompt: "使用 $wx-progression 按固定种子复现升级过快，检查成长曲线与各个奖励入口。"

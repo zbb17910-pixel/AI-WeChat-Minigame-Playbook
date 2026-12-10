@@ -1,0 +1,4 @@
+interface:
+  display_name: "刷怪与帧耗优化"
+  short_description: "定位微信小游戏后期卡顿，验证屏外生成、空间索引和特效降级"
+  default_prompt: "使用 $wx-frame-budget 在同一局后期压力场景中比较卡顿、刷怪位置和伤害记录。"

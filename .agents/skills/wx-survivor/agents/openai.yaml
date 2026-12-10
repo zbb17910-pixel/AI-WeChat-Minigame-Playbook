@@ -1,0 +1,4 @@
+interface:
+  display_name: "双端生存小游戏原型"
+  short_description: "用同一套 JavaScript 规则实现网页和微信小游戏的移动、战斗、暂停与重开"
+  default_prompt: "使用 $wx-survivor 从现有工程或空目录做一局可玩的微信生存小游戏，验证两个入口。"

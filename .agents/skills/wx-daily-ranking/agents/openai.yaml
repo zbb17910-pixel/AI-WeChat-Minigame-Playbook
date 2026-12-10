@@ -1,0 +1,4 @@
+interface:
+  display_name: "每日排行与奖励结算"
+  short_description: "实现多模式、多难度日榜的服务端去重、跨日归属和离线领奖"
+  default_prompt: "使用 $wx-daily-ranking 在隔离环境验证日榜结算遇到跨日、并发和重试时只发一次奖励。"

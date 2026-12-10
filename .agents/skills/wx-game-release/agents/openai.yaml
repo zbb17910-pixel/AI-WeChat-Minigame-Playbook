@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信小游戏打包与发布"
+  short_description: "检查微信小游戏导入目录、分包、隐私声明、备案、版本审核和上线回执"
+  default_prompt: "使用 $wx-game-release 根据当前构建与微信后台回执核对发布条件，列出已验和待验项。"
