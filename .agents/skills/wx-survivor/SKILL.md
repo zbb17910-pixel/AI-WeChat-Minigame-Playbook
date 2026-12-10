@@ -6,7 +6,7 @@ description: 新建或移植微信 Canvas 生存小游戏，打通网页与微�
 
 ## 执行
 
-1. 先找现有项目配置、画布创建、输入注册与主循环。空工程可在新目录试跑随附的《守灯夜行》，再按用户的题材和局长替换规则。
+1. 先找现有项目配置、画布创建、输入注册与主循环。空工程先根据目标设备确定逻辑画布、坐标换算和角色移动规则。
 
 2. 让平台层收集触点、可用区域和生命周期事件，让规则层只接收逻辑坐标与秒数。把世界更新、绘制、存储拆开，同一局共享一个时钟。
 
@@ -16,7 +16,7 @@ description: 新建或移植微信 Canvas 生存小游戏，打通网页与微�
 
 ## 工具与交付
 
-在本技能目录运行 `node scripts/demo.js`（Node.js 18+）。可直接打开 [examples/lantern/index.html](examples/lantern/index.html)，微信工具导入 [examples/lantern](examples/lantern)。
+在本技能目录运行 `node scripts/demo.js`（Node.js 18+）。脚本用固定坐标验证安全区、留白和缩放。
 
 按需查看[制作指南](references/guide.md)、[分阶段提示词](references/prompts.md)和[示例源码](scripts/demo.js)。
 

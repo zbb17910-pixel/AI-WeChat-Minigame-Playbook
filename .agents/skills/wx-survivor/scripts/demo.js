@@ -1,35 +1,26 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { createRun, step, upgrade, pause } = require('../examples/lantern/game/core');
-function replay(dodge) {
-  const run = createRun(47);
-  run.mode = 'playing';
-  run.target = { x: 240, y: 330 };
-  step(run, 1 / 60);
-  assert.ok(run.hero.x > 180);
-  pause(run);
-  const frozen = JSON.stringify(run);
-  for (let i = 0; i < 600; i++) step(run, 1 / 60);
-  assert.equal(JSON.stringify(run), frozen);
-  assert.equal(run.target, null);
-  run.mode = 'playing';
-  const levels = [];
-  for (let i = 0; i < 2800 && run.mode === 'playing'; i++) {
-    if (dodge && run.warning) {
-      run.target = { x: run.warning.x < 180 ? 250 : 110, y: 330 };
-    }
-    step(run, 1 / 60);
-    if (run.mode === 'choice') {
-      levels.push(run.time.toFixed(2));
-      upgrade(run, 0);
-    }
-  }
-  assert.ok(levels.length > 0);
-  assert.ok(['won', 'lost'].includes(run.mode));
-  return { result: run.mode, kills: run.kills, levels };
+
+// Work in CSS pixels or WeChat window coordinates, before drawing-buffer scaling.
+function mapTouch(point, viewport) {
+  const { width, height, top = 0, bottom = 0 } = viewport;
+  const usableHeight = height - top - bottom;
+  if (width <= 0 || usableHeight <= 0) return null;
+  const scale = Math.min(width / 360, usableHeight / 600);
+  const left = (width - 360 * scale) / 2;
+  const offsetY = top + (usableHeight - 600 * scale) / 2;
+  const x = (point.x - left) / scale;
+  const y = (point.y - offsetY) / scale;
+  if (x < 0 || x > 360 || y < 0 || y > 600) return null;
+  return [Math.round(x), Math.round(y)];
 }
-const outcome = replay(true);
-assert.deepEqual(replay(true), outcome);
-assert.equal(replay(false).result, 'lost');
-assert.equal(outcome.result, 'won');
-console.log('原地停留失败，移动回放两次一致', outcome);
+
+const web = { width: 390, height: 780 };
+const phone = { width: 390, height: 844, top: 48, bottom: 16 };
+assert.deepEqual(mapTouch({ x: 195, y: 390 }, web), [180, 300]);
+assert.deepEqual(mapTouch({ x: 195, y: 438 }, phone), [180, 300]);
+assert.deepEqual(mapTouch({ x: 65, y: 178 }, phone), [60, 60]);
+assert.equal(mapTouch({ x: 195, y: 60 }, phone), null);
+assert.equal(mapTouch({ x: 195, y: 800 }, phone), null);
+assert.equal(mapTouch({ x: 40, y: 300 }, { width: 960, height: 600 }), null);
+console.log('坐标换算通过，网页与手机中心均映射到 (180, 300)，留白区触点已排除。');

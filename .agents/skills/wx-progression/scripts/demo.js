@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const skills = ['连发', '远照', '轻行', '追光'];
+const skills = ['连发', '扩散', '轻行', '追击'];
 const items = ['磁芯', '补给包'];
 function pool(source, maxed, banned) {
   if (['宝箱', '商店', '抽奖机'].includes(source)) return items.slice();
@@ -25,7 +25,7 @@ function simulate(cost) {
 
 for (const source of ['升级', '重抽', '放逐后']) {
   const choices = pool(source, new Set(), new Set(['连发']));
-  assert.deepEqual(choices, ['远照', '轻行', '追光']);
+  assert.deepEqual(choices, ['扩散', '轻行', '追击']);
   assert.deepEqual(pool(source, new Set(skills), new Set()), ['休整']);
 }
 for (const source of ['宝箱', '商店', '抽奖机']) {

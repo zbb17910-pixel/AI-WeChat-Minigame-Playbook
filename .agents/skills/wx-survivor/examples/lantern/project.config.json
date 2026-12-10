@@ -1,7 +1,0 @@
-{
-  "compileType": "game",
-  "projectname": "lantern-run",
-  "miniprogramRoot": "game/",
-  "appid": "touristappid",
-  "setting": { "es6": true, "minified": true }
-}
